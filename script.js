@@ -5,38 +5,6 @@ AOS.init({
     easing: 'ease-out-cubic'
 });
 
-// SWIPER 
-const portafolioSwiper = new Swiper('.portafolio-swiper', {
-    slidesPerView: 1,
-    spaceBetween: 20,
-    loop: true,
-    autoplay: {
-        delay: 3500,
-        disableOnInteraction: false,
-        pauseOnMouseEnter: true
-    },
-    effect: 'slide',
-    navigation: {
-        nextEl: '.swiper-button-next',
-        prevEl: '.swiper-button-prev',
-    },
-    pagination: {
-        el: '.swiper-pagination',
-        clickable: true,
-        dynamicBullets: true
-    },
-    breakpoints: {
-        640: {
-            slidesPerView: 2,
-            spaceBetween: 15
-        },
-        991: {
-            slidesPerView: 3,
-            spaceBetween: 20
-        }
-    }
-});
-
 // VALIDACIÓN DEL FORMULARIO
 const form = document.querySelector('.form');
 const inputNombre = form.querySelector('input[name="name"]');
@@ -82,12 +50,12 @@ form.addEventListener('submit', function (e) {
     }
 
     // Validar email
-    const emailRegex = /^[^\s@]+@(gmail\.com|hotmail\.com)$/i;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
     if (email === '') {
         mostrarError(inputEmail, 'Por favor ingresa tu correo.');
         valido = false;
     } else if (!emailRegex.test(email)) {
-        mostrarError(inputEmail, 'El correo debe ser @gmail.com o @hotmail.com');
+        mostrarError(inputEmail, 'Escribe un correo válido, por ejemplo nombre@correo.com');
         valido = false;
     }
 
@@ -97,7 +65,37 @@ form.addEventListener('submit', function (e) {
         valido = false;
     }
 
-    if (valido) {
-        form.submit();
-    }
+    if (valido) enviar();
 });
+
+// ENVÍO SIN RECARGAR LA PÁGINA
+const boton = form.querySelector('button[type="submit"]');
+const estado = document.createElement('p');
+estado.className = 'estado-form';
+estado.setAttribute('role', 'status');
+form.appendChild(estado);
+
+async function enviar() {
+    boton.disabled = true;
+    boton.textContent = 'Enviando...';
+    estado.textContent = '';
+    estado.classList.remove('ok', 'falla');
+    try {
+        const respuesta = await fetch('https://formsubmit.co/ajax/mariacamiladulce2006@gmail.com', {
+            method: 'POST',
+            headers: { 'Accept': 'application/json' },
+            body: new FormData(form)
+        });
+        const datos = await respuesta.json();
+        if (!respuesta.ok || String(datos.success) !== 'true') throw new Error(datos.message || 'Error');
+        form.reset();
+        estado.textContent = '¡Mensaje enviado! Te responderé muy pronto.';
+        estado.classList.add('ok');
+    } catch (err) {
+        estado.textContent = 'No se pudo enviar. Inténtalo de nuevo o escríbeme por Instagram.';
+        estado.classList.add('falla');
+    } finally {
+        boton.disabled = false;
+        boton.textContent = 'Enviar Mensaje';
+    }
+}
