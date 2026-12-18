@@ -1,0 +1,127 @@
+html{scroll-behavior:smooth}
+section{scroll-margin-top:80px}
+body{overflow-x:hidden}
+
+/* Header en movimiento */
+header{animation:paneo 16s ease-in-out infinite alternate}
+@keyframes paneo{to{background-position:left center}}
+.der-header img{animation:flotar 5s ease-in-out infinite alternate}
+@keyframes flotar{to{transform:translateY(-14px)}}
+#rotador{display:inline-block;transition:opacity .35s,transform .35s}
+#rotador.sale{opacity:0;transform:translateY(-12px)}
+
+/* Cinta infinita */
+.cinta{overflow:hidden;background:#F45B69;color:#fff;padding:14px 0;white-space:nowrap}
+.cinta div{display:flex;width:max-content;animation:correr 25s linear infinite}
+.cinta span{font:italic 600 20px "Merriweather",serif}
+@keyframes correr{to{transform:translateX(-50%)}}
+
+/* Habilidades: imágenes completas */
+.habilidades-der{display:block;columns:3 150px;column-gap:18px;padding-inline:16px}
+.habilidades .img-opacidad{width:100%;height:auto;break-inside:avoid;margin:0 0 18px}
+.habilidades .img-opacidad img{width:100%;height:auto;transition:transform .4s,opacity .3s}
+.img-opacidad:hover img{transform:scale(1.06)}
+.texto{border-radius:20px}
+@media (hover:none){.texto{opacity:1;top:auto;height:auto;padding:6px;font-size:13px;border-radius:0}}
+
+/* Galería tipo mosaico, sin recortes */
+.galeria{columns:4 220px;column-gap:16px;width:90%;margin:30px auto 0;padding-bottom:40px}
+.galeria button{display:block;width:100%;margin:0 0 16px;border:0;background:none;padding:0;cursor:zoom-in;break-inside:avoid;border-radius:14px;overflow:hidden}
+.galeria img{display:block;width:100%;height:auto;min-height:80px;transition:transform .5s}
+.galeria button:hover img,.galeria button:focus-visible img{transform:scale(1.07)}
+
+/* Aparición poco a poco */
+.aparece{opacity:0;translate:0 40px;transition:opacity .7s,translate .7s}
+.aparece.visible{opacity:1;translate:0}
+
+#visor{margin:auto;border:0;background:none;max-width:94vw;max-height:94vh;overflow:visible}
+#visor[open]{animation:zoom .3s}
+#visor img{display:block;max-width:92vw;max-height:88vh;border-radius:10px}
+#visor::backdrop{background:#000d}
+#visor button{position:fixed;top:16px;right:16px;width:44px;height:44px;border:0;border-radius:50%;cursor:pointer}
+@keyframes zoom{from{transform:scale(.85);opacity:0}}
+
+/* Cortos y sonido */
+.media{background:#2C2C2C;color:#F7F7F7;padding:55px 6%}
+.media h2{font:italic 400 28px "Merriweather",serif;margin-bottom:28px;text-align:center}
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px}
+.videos figure,.pista{background:#3A3A3A;border-radius:16px;overflow:hidden}
+.videos iframe,.videos video,.vacio{width:100%;aspect-ratio:16/9;border:0;display:grid;place-items:center;background:#000}
+.videos figcaption{padding:14px 18px}
+.pistas{display:grid;gap:16px;max-width:760px;margin:auto}
+.pista{padding:18px;display:grid;gap:12px}
+.pista audio{width:100%}
+.ondas{display:flex;gap:4px;height:36px;align-items:flex-end}
+.ondas i{flex:1;height:100%;background:#F45B69;border-radius:3px;transform-origin:bottom;transform:scaleY(.2)}
+.pista.sonando i{animation:onda .6s ease-in-out infinite alternate}
+@keyframes onda{to{transform:scaleY(1)}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* Nuevas secciones */
+.menu{flex-wrap:wrap;justify-content:flex-end;font-size:14px}
+.media .intro{text-align:center;margin:-14px auto 28px;max-width:60ch;line-height:1.6}
+#animacion,#web{background:#242424}
+.destacado{display:flex;flex-wrap:wrap;align-items:center;gap:40px;padding:60px 8%;background:#F45B69;color:#fff}
+.destacado>div{flex:1 1 300px}
+.destacado img{display:block;width:100%;height:auto;border-radius:20px}
+.destacado h2,.clientes h2{font:italic 400 28px "Merriweather",serif;margin-bottom:18px}
+.destacado p{line-height:1.7;margin-bottom:24px}
+.boton{display:inline-block;padding:13px 30px;border-radius:25px;background:#F7F7F7;color:#2C2C2C;text-decoration:none;font-weight:600}
+.captura{display:block;width:100%;height:auto}
+.videos figcaption h3,.videos figcaption p{margin-bottom:10px}
+.clientes{background:#F7F7F7;color:#3A3A3A;text-align:center;padding:55px 6%}
+.logos{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;list-style:none}
+.logos li{width:170px;height:100px;display:grid;place-items:center;background:#fff;border-radius:14px;padding:16px}
+.logos img{max-width:100%;max-height:68px;object-fit:contain}
+
+/* Portadas con botón de play */
+.portada{position:relative;display:block;overflow:hidden}
+.portada img{aspect-ratio:16/9;object-fit:cover;transition:transform .5s}
+.portada span{position:absolute;inset:0;margin:auto;width:68px;height:68px;display:grid;place-items:center;border-radius:50%;background:#F45B69;color:#fff;font-size:26px;animation:latido 2s infinite}
+a.portada:hover img{transform:scale(1.08)}
+@keyframes latido{0%{box-shadow:0 0 0 0 #F45B69aa}100%{box-shadow:0 0 0 22px #F45B6900}}
+
+#renders figure img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+}
+
+
+/* Proyecto de grado */
+.destacado{background:linear-gradient(135deg,#F45B69,#d93a52)}
+.destacado-img img{animation:flotar 5s ease-in-out infinite alternate}
+.etiqueta{display:inline-block;padding:6px 14px;border-radius:20px;background:#ffffff30;font-size:13px;font-weight:600;margin-bottom:14px}
+.destacado h2{font-size:44px;margin-bottom:4px}
+.destacado .subtitulo{font:italic 400 20px "Merriweather",serif;margin-bottom:14px}
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+.cifras div{background:#ffffff26;border-radius:14px;padding:14px}
+.cifras strong{display:block;font-size:30px;line-height:1.1}
+.cifras span{font-size:13px;line-height:1.4}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-bottom:24px}
+.tags li{border:1px solid #fff;border-radius:20px;padding:5px 14px;font-size:13px}
+.botones{display:flex;flex-wrap:wrap;gap:12px}
+.boton.sec{background:none;color:#fff;border:2px solid #fff}
+.destacado .nota{font-size:13px;margin:14px 0 0}
+
+.destacado-video{flex:1 1 300px;border-radius:20px;overflow:hidden;box-shadow:0 12px 40px #0004}
+.destacado-video iframe,.destacado-video .vacio{display:grid;place-items:center;width:100%;aspect-ratio:16/9;border:0;background:#000;color:#fff}
+
+/* Más espacio entre el proyecto de grado y las habilidades */
+.destacado + section .habilidades{padding-top:90px}
+@media (max-width:768px){.destacado + section .habilidades{padding-top:60px}}
+
+.estado-form{margin-top:12px;font-weight:600;min-height:1.2em}
+.estado-form.ok{color:#8be28b}
+.estado-form.falla{color:#ffd0d4}
+.btn-secundary:disabled{opacity:.6;cursor:wait}
+
+/* Contacto: correo y lista "qué necesitas" */
+.iconos{flex-wrap:wrap}
+.fila-email{width:100%;margin-top:16px;color:#fff}
+.fila-email i{font-size:20px}
+.form select{border:0;outline:none;width:75%;background:#fff;padding:15px 20px;color:#7a7979;border-radius:5px;margin-bottom:25px;font:inherit;cursor:pointer}

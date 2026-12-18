@@ -7,9 +7,8 @@
     <link rel="icon" type="image/png" href="img/logotipo.png">
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="innovar.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
-    <!-- Swiper.js -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
     <!-- Animate.css -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
     <!-- AOS -->
@@ -27,13 +26,18 @@
             <ul class="menu">
                 <li><a href="#inicio">INICIO</a></li>
                 <li><a href="#sobre-mi">SOBRE MI</a></li>
-                <li><a href="#portafolio">PORTAFOLIO</a></li>
+                <li><a href="#destacado">PROYECTO</a></li>
+                <li><a href="#portafolio">DISEÑO</a></li>
+                <li><a href="#animacion">3D</a></li>
+                <li><a href="#cortos">AUDIOVISUAL</a></li>
+                <li><a href="#sonido">SONIDO</a></li>
+                <li><a href="#web">WEB</a></li>
                 <li><a href="#contacto">CONTACTO</a></li>
             </ul>
         </nav>
         <div class="txt-header">
             <div class="izq-header animate__animated animate__fadeInLeft">
-                <h1>¡Hola! Soy Camila Dulce - <br><span class="rosado">Ingeniera Multimedia</span> en formación</h1>
+                <h1>¡Hola! Soy Camila Dulce - <br><span class="rosado" id="rotador">Ingeniera Multimedia</span><br>en formación</h1>
             </div>
 
             <div class="der-header animate__animated animate__fadeInRight">
@@ -41,6 +45,11 @@
             </div>
         </div>
     </header>
+
+    <div class="cinta" aria-hidden="true"><div>
+        <span>Identidad visual ✦ Animación ✦ Modelado 3D ✦ Diseño sonoro ✦ Cortometraje ✦ Diseño UI ✦&nbsp;</span>
+        <span>Identidad visual ✦ Animación ✦ Modelado 3D ✦ Diseño sonoro ✦ Cortometraje ✦ Diseño UI ✦&nbsp;</span>
+    </div></div>
 
     <section id="sobre-mi">
         <article class="about">
@@ -60,6 +69,27 @@
                 </p>
             </div>
         </article> 
+    </section>
+
+    <section id="destacado" class="destacado">
+        <div class="destacado-video" id="videoGrado" data-aos="fade-right"></div>
+        <div data-aos="fade-left">
+            <span class="etiqueta">Proyecto de grado · Ingeniería Multimedia</span>
+            <h2>MenúAR</h2>
+            <p class="subtitulo">Mira el plato en tu mesa antes de pedirlo.</p>
+            <p>Los menús tradicionales no dejan ver cómo es realmente un plato. MenúAR es una aplicación web con realidad aumentada: el cliente ve los platos en 3D, los gira, y hace su pedido desde el celular, sin descargar nada. Mira el video para verlo en acción. Lo probé en el restaurante Muska Pink. Me encargué del modelado 3D, el diseño de la interfaz y el desarrollo web.</p>
+
+            <div class="cifras">
+                <div><strong class="cifra" data-valor="4.48" data-dec="2">4.48</strong><span>Confianza visual en los platos (antes 3.29 de 5)</span></div>
+                <div><strong class="cifra" data-valor="87.3" data-dec="1">87.3</strong><span>Usabilidad SUS: calificación excelente</span></div>
+                <div><strong class="cifra" data-valor="90" data-dec="0">90</strong><span>NPS: los clientes lo recomiendan</span></div>
+                <div><strong><span class="cifra" data-valor="2.4" data-dec="1">2.4</span> min</strong><span>para recibir el menú (antes 11.0 min)</span></div>
+            </div>
+
+            <ul class="tags">
+                <li>Realidad aumentada</li><li>Modelado 3D</li><li>Pedidos en tiempo real</li><li>Experiencia de usuario</li>
+            </ul>
+        </div>
     </section>
 
     <section>
@@ -161,6 +191,7 @@
                 <div class="softwares">
                     <img src="img/maya.png" alt="Autodesk Maya">
                     <img src="img/pro.png" alt="ProTools">
+                    <img src="img/Logo_Blender.webp" alt="Blender">
                 </div>
             </div>
         </article>
@@ -168,45 +199,47 @@
 
     <section id="portafolio">
         <article class="portafolio">
-            <h2 data-aos="fade-up" data-aos-duration="700">Portafolio</h2>
+            <h2 data-aos="fade-up" data-aos-duration="700">Diseño gráfico</h2>
             <p data-aos="fade-up" data-aos-duration="700" data-aos-delay="100">Diseñar con sentido, crear con propósito.</p>
 
-            <div class="swiper portafolio-swiper" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="200">
-                <div class="swiper-wrapper">
-                    <div class="swiper-slide"><div class="collage"><img src="img/car1.png" alt="Proyecto 1"></div></div>
-                    <div class="swiper-slide"><div class="collage"><img src="img/car2.png" alt="Proyecto 2"></div></div>
-                    <div class="swiper-slide"><div class="collage"><img src="img/car3.png" alt="Proyecto 3"></div></div>
-                    <div class="swiper-slide"><div class="collage"><img src="img/car4.png" alt="Proyecto 4"></div></div>
-                    <div class="swiper-slide"><div class="collage"><img src="img/car5.png" alt="Proyecto 5"></div></div>
-                    <div class="swiper-slide"><div class="collage"><img src="img/car6.png" alt="Proyecto 6"></div></div>
-                    <div class="swiper-slide"><div class="collage"><img src="img/car7.png" alt="Proyecto 7"></div></div>
-                    <div class="swiper-slide"><div class="collage"><img src="img/car8.png" alt="Proyecto 8"></div></div>
-                    <div class="swiper-slide"><div class="collage"><img src="img/car9.png" alt="Proyecto 9"></div></div>
-                    <div class="swiper-slide"><div class="collage"><img src="img/car10.png" alt="Proyecto 10"></div></div>
-                    <div class="swiper-slide"><div class="collage"><img src="img/car11.png" alt="Proyecto 11"></div></div>
-                    <div class="swiper-slide"><div class="collage"><img src="img/car12.png" alt="Proyecto 12"></div></div>
-                    <div class="swiper-slide"><div class="collage"><img src="img/car13.png" alt="Proyecto 13"></div></div>
-                    <div class="swiper-slide"><div class="collage"><img src="img/car14.png" alt="Proyecto 14"></div></div>
-                    <div class="swiper-slide"><div class="collage"><img src="img/car15.png" alt="Proyecto 15"></div></div>
-                    <div class="swiper-slide"><div class="collage"><img src="img/car16.png" alt="Proyecto 16"></div></div>
-                    <div class="swiper-slide"><div class="collage"><img src="img/car17.png" alt="Proyecto 17"></div></div>
-                    <div class="swiper-slide"><div class="collage"><img src="img/car18.png" alt="Proyecto 18"></div></div>
-                    <div class="swiper-slide"><div class="collage"><img src="img/car19.png" alt="Proyecto 19"></div></div>
-                    <div class="swiper-slide"><div class="collage"><img src="img/car20.png" alt="Proyecto 20"></div></div>
-                    <div class="swiper-slide"><div class="collage"><img src="img/car21.png" alt="Proyecto 21"></div></div>
-                    <div class="swiper-slide"><div class="collage"><img src="img/car22.png" alt="Proyecto 22"></div></div>
-                    <div class="swiper-slide"><div class="collage"><img src="img/car23.png" alt="Proyecto 23"></div></div>
-                    <div class="swiper-slide"><div class="collage"><img src="img/car24.png" alt="Proyecto 24"></div></div>
-                    <div class="swiper-slide"><div class="collage"><img src="img/car25.png" alt="Proyecto 25"></div></div>
-                    <div class="swiper-slide"><div class="collage"><img src="img/car26.png" alt="Proyecto 26"></div></div>
-                </div>
-                <!-- Carrusel -->
-                <div class="swiper-button-prev"></div>
-                <div class="swiper-button-next"></div>
-                <div class="swiper-pagination"></div>
-            </div>
+            <div class="galeria" id="galeria"></div>
         </article>
     </section>
+
+    <section id="animacion" class="media">
+        <h2 data-aos="fade-up">Animación 3D</h2>
+        <p class="intro">Personajes y escenarios que modelé, animé y rendericé en Blender.</p>
+        <div class="videos" id="renders"></div>
+    </section>
+
+    <section id="cortos" class="media">
+        <h2 data-aos="fade-up">Cortometrajes</h2>
+        <div class="videos" id="videos"></div>
+    </section>
+
+    <section id="sonido" class="media">
+        <h2 data-aos="fade-up">Diseño sonoro</h2>
+        <div class="pistas" id="pistas"></div>
+    </section>
+
+    <section id="vj" class="media">
+        <h2 data-aos="fade-up">Visuales en vivo (VJ)</h2>
+        <p class="intro">Imagen en movimiento al ritmo de la música.</p>
+        <div class="videos" id="vjs"></div>
+    </section>
+
+    <section id="web" class="media">
+        <h2 data-aos="fade-up">Web y videojuegos</h2>
+        <p class="intro">Diseño y programo experiencias para navegar y jugar.</p>
+        <div class="videos" id="proyectos"></div>
+    </section>
+
+    <section id="clientes" class="clientes">
+        <h2 data-aos="fade-up">Marcas que han confiado en mí</h2>
+        <ul class="logos" id="logos"></ul>
+    </section>
+
+    <dialog id="visor"><img src="" alt=""><form method="dialog"><button aria-label="Cerrar">✕</button></form></dialog>
 
     <footer id="contacto">
         <div class="cont-footer">
@@ -236,14 +269,34 @@
                             </a>
                         </div>
                     </div>
+
+                    <div class="fila-icono fila-email">
+                        <i class="fa-solid fa-envelope"></i>
+                        <div class="texto-icono">
+                            <a href="mailto:multimediabycamila@gmail.com">
+                                <p>multimediabycamila@gmail.com</p>
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <form class="form" data-aos="fade-left" data-aos-duration="800" action="https://formsubmit.co/mariacamiladulce2006@gmail.com" method="POST">
+            <form class="form" data-aos="fade-left" data-aos-duration="800" action="https://formsubmit.co/mariacamiladulce2006@gmail.com" method="POST" novalidate>
                 <input type="text" name="name" placeholder="Tu Nombre *">
-                <input type="text"name="email" placeholder="Tu E-mail *">
+                <input type="email" name="email" placeholder="Tu E-mail *">
+                <select name="necesito" aria-label="Qué necesitas">
+                    <option value="">¿Qué necesitas? (opcional)</option>
+                    <option>Identidad visual / logotipo</option>
+                    <option>Diseño gráfico e imagen corporativa</option>
+                    <option>Animación o modelado 3D</option>
+                    <option>Video o cortometraje</option>
+                    <option>Diseño sonoro</option>
+                    <option>Página web o videojuego</option>
+                    <option>Otro</option>
+                </select>
                 <textarea name="message" placeholder="Tu Mensaje *"></textarea>
                 
+                <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
                 <input type="hidden" name="_captcha" value="false">
                 <input type="hidden" name="_subject" value="Nuevo mensaje desde tu portafolio web">
                 <input type="hidden" name="_next" value="https://mariacamiladulce.ingenieriamultimedia.com/">
@@ -256,16 +309,14 @@
 
             <div class="copy">
                 <hr class="horizontal-final">
-                <p>© 2026 by Camila Dulce</p>
+                <p>© 2027 by Camila Dulce</p>
             </div>
         </div>
     </footer>
-
-    <!-- Swiper.js -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <!-- AOS -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
     <!-- Script -->
     <script src="script.js"></script>
+    <script src="innovar.js"></script>
 </body>
 </html>
